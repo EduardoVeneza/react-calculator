@@ -15,10 +15,6 @@ interface Tecla {
   variante: VarianteBotao
 }
 
-/**
- * Ordem de leitura = ordem visual no grid de 4 colunas.
- * O "C" é 'limpar' e ocupa a linha inteira (ver .botao--limpar no CSS).
- */
 const TECLAS: Tecla[] = [
   { label: 'C', variante: 'limpar' },
 
@@ -48,20 +44,25 @@ export function Calculadora(): JSX.Element {
     console.log('clicou em', tecla)
   }
 
+  const botoes = []
+  for (const t of TECLAS) {
+    botoes.push(
+      <Botao
+        key={t.label}
+        label={t.label}
+        variante={t.variante}
+        onClick={() => aoClicar(t.label)}
+      />
+    )
+  }
+
   return (
     <div className="calculadora">
       {/* TODO: trocar o "0" fixo pelo valor que vem do seu estado. */}
       <Display valor="0" />
 
       <div className="calculadora__teclado">
-        {TECLAS.map((tecla) => (
-          <Botao
-            key={tecla.label}
-            label={tecla.label}
-            variante={tecla.variante}
-            onClick={() => aoClicar(tecla.label)}
-          />
-        ))}
+        {botoes}
       </div>
     </div>
   )
