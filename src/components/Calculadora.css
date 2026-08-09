@@ -1,0 +1,109 @@
+/* Cartão que envolve display + teclado. */
+.calculadora {
+  width: min(340px, 100%);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+}
+
+/* --- Display ------------------------------------------------------------ */
+
+.display {
+  min-height: 84px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end; /* número encostado à direita, como calculadora de verdade */
+
+  font-family: var(--mono);
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  color: var(--texto);
+
+  background: var(--bg);
+  border-radius: 12px;
+
+  /* Se o número for maior que a largura, rola no eixo x em vez de estourar o cartão. */
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* --- Teclado ------------------------------------------------------------ */
+
+.calculadora__teclado {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.botao {
+  /* aspect-ratio + largura da coluna = teclas sempre quadradas em qualquer tela */
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+
+  font-family: var(--sans);
+  font-size: 22px;
+  font-weight: 500;
+
+  background: var(--tecla-bg);
+  color: var(--tecla-texto);
+  transition:
+    background-color 120ms ease,
+    transform 60ms ease;
+}
+
+.botao:hover {
+  background: var(--tecla-bg-hover);
+}
+
+.botao:active {
+  transform: scale(0.95);
+}
+
+.botao:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* Variantes: mudam só a cor, o formato vem de .botao */
+
+.botao--operacao {
+  background: var(--operacao-bg);
+  color: var(--operacao-texto);
+}
+
+.botao--operacao:hover {
+  background: var(--operacao-bg-hover);
+}
+
+.botao--igual {
+  background: var(--operacao-bg);
+  color: var(--operacao-texto);
+}
+
+.botao--igual:hover {
+  background: var(--operacao-bg-hover);
+}
+
+/* O "C" ocupa a linha inteira: da primeira até a última coluna do grid. */
+.botao--limpar {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  padding: 14px;
+
+  background: var(--limpar-bg);
+  color: var(--limpar-texto);
+}
+
+.botao--limpar:hover {
+  background: var(--limpar-bg-hover);
+}
