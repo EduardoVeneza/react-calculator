@@ -1,0 +1,16 @@
+# node_modules do host é do macOS — binários não servem dentro do container Linux.
+# O container instala os dele no estágio `deps`.
+node_modules
+
+dist
+dist-ssr
+.git
+.gitignore
+.claude
+.vscode
+.idea
+.DS_Store
+*.log
+Dockerfile
+.dockerignore
+docker-compose.yml

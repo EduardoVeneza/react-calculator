@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      target: dev
+    ports:
+      - '5173:5173'
+    volumes:
+      # Seu código do host entra no container: salvou no editor, o Vite recarrega.
+      - .:/app
+      # Volume anônimo: impede que o bind mount de cima cubra o node_modules
+      # que foi instalado dentro da imagem (Linux) com o do host (macOS).
+      - /app/node_modules
+    environment:
+      - VITE_DOCKER=true
