@@ -40,6 +40,7 @@ const TECLAS: Tecla[] = [
 ]
 
 export function Calculadora(): JSX.Element {
+  let currentDisplay: string = "0"
   function aoClicar(tecla: string): void {
     console.log('clicou em', tecla)
   }
@@ -58,8 +59,7 @@ export function Calculadora(): JSX.Element {
 
   return (
     <div className="calculadora">
-      {/* TODO: trocar o "0" fixo pelo valor que vem do seu estado. */}
-      <Display valor="0" />
+      <Display valor={currentDisplay} />
 
       <div className="calculadora__teclado">
         {botoes}
